@@ -57,6 +57,7 @@
 
   "modname.ragnalitecore": "Ragnamod Lite Core",
   "tooltip.ragnalitecore.sun_station_already_exists": "You already have a space station around the sun!",
+  "message.ragnalitecore.lander.auto_landing": "Auto Landing engaged ! No action required",
 
   "config.definition.ritualCircle": "Ritual Circle",
   "config.ritual_circle.use_ritual_circle": "Display Ritual Circle",
