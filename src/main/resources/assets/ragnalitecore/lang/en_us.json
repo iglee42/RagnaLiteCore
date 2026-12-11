@@ -65,5 +65,13 @@
   "config.ritual_circle.outer_texture": "Outer Texture",
   "config.ritual_circle.offset": "Offset",
   "config.ritual_circle.inner_preview": "Inner Texture Preview",
-  "config.ritual_circle.outer_preview": "Outer Texture Preview"
+  "config.ritual_circle.outer_preview": "Outer Texture Preview",
+
+  "block.ragnalitecore.mercurium_sliding_door": "Mercurium Sliding Door",
+  "block.ragnalitecore.cersium_sliding_door": "Cersium Sliding Door",
+  "block.ragnalitecore.erisium_sliding_door": "Erisium Sliding Door",
+  "block.ragnalitecore.haumealium_sliding_door": "Haumealium Sliding Door",
+  "block.ragnalitecore.makelyte_sliding_door": "Makelyte Sliding Door",
+  "block.ragnalitecore.gonggonerite_sliding_door": "Gonggonerite Sliding Door",
+  "block.ragnalitecore.quaolite_sliding_door": "Quaolite Sliding Door"
 }

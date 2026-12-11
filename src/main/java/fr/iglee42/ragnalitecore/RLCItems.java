@@ -15,6 +15,7 @@ import java.util.function.Supplier;
 public class RLCItems {
 
     public static final ResourcefulRegistry<Item> ITEMS = ResourcefulRegistries.create(BuiltInRegistries.ITEM, RagnaLiteCore.MODID);
+    public static final ResourcefulRegistry<Item> SLIDING_DOORS = ResourcefulRegistries.create(ITEMS);
 
     // Rockets
     public static final RegistryEntry<Item> TIER_12_ROCKET = registerRocket(12, RLCEntities.TIER_12_ROCKET::get);

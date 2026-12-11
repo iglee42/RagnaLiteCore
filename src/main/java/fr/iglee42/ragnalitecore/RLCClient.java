@@ -6,6 +6,7 @@ import earth.terrarium.adastra.client.forge.AdAstraClientForge;
 import earth.terrarium.adastra.client.renderers.entities.vehicles.RocketRenderer;
 import earth.terrarium.adastra.common.entities.mob.SulfurCreeper;
 import earth.terrarium.botarium.client.ClientHooks;
+import fr.iglee42.ragnalitecore.client.RMLSlidingDoorBlockEntityRenderer;
 import fr.iglee42.ragnalitecore.client.entity.PlanetCreeperRenderer;
 import fr.iglee42.ragnalitecore.rift.RiftingBlockRenderer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -55,6 +56,7 @@ public class RLCClient {
         ClientHooks.registerEntityRenderer(RLCEntities.TIER_20_ROCKET, c -> new RocketRenderer(c, CustomRocketModel.TIER_11_LAYER, TIER_20_TEXTURE));
         ClientHooks.registerEntityRenderer(RLCEntities.TIER_21_ROCKET, c -> new RocketRenderer(c, CustomRocketModel.TIER_11_LAYER, TIER_21_TEXTURE));
         event.registerBlockEntityRenderer(RLCBlocks.RIFTING_BLOCK_ENTITY.get(), RiftingBlockRenderer::new);
+        event.registerBlockEntityRenderer(RLCBlocks.SLIDING_DOOR_BE.get(), c-> new RMLSlidingDoorBlockEntityRenderer());
 
         event.registerEntityRenderer(MOON_CREEPER.get(), PlanetCreeperRenderer::new);
         event.registerEntityRenderer(MARS_CREEPER.get(), PlanetCreeperRenderer::new);

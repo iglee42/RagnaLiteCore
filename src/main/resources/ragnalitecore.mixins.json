@@ -9,6 +9,7 @@
     "BlackHoleBlockEntityMixin",
     "ChemicalTankCapabilityTraitGasMixin",
     "ComponentTypeMixin",
+    "CreativeCellItemMixin",
     "FalloutMixin",
     "FuelLoaderBlockEntityMixin",
     "HazmatArmorItemMixin",
@@ -33,8 +34,8 @@
     "LevelRendererMixin",
     "MBDBESRendererMixin",
     "MBDRendererProviderMixin",
-    "PlanetsScreenMixin",
-    "OverlayScreenMixin"
+    "OverlayScreenMixin",
+    "PlanetsScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
