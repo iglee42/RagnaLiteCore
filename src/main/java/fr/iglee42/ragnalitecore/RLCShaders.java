@@ -21,6 +21,7 @@ public class RLCShaders {
     public static TextureAtlasSprite SINGULARITY_LAYER_1;
 
     public static ShaderInstance COSMIC_SHADER;
+    public static ShaderInstance QUEST_COSMIC_SHADER;
 
     public static Uniform cosmicTime;
     public static Uniform cosmicYaw;
@@ -28,6 +29,12 @@ public class RLCShaders {
     public static Uniform cosmicExternalScale;
     public static Uniform cosmicOpacity;
     public static Uniform cosmicUVs;
+    public static Uniform questCosmicTime;
+    public static Uniform questCosmicSize;
+    public static Uniform questCosmicScrollOffset;
+    public static Uniform questCosmicScrollSize;
+    public static Uniform questCosmicZoom;
+    public static Uniform questCosmicUVs;
 
 
     @SubscribeEvent
@@ -42,6 +49,16 @@ public class RLCShaders {
                 cosmicOpacity = COSMIC_SHADER.getUniform("opacity");
                 cosmicUVs = COSMIC_SHADER.getUniform("cosmicuvs");
                 COSMIC_SHADER.apply();
+            });
+           event.registerShader(new ShaderInstance(event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(RagnaLiteCore.MODID, "cosmic_quest"), DefaultVertexFormat.POSITION_TEX), shader -> {
+                QUEST_COSMIC_SHADER = shader;
+                questCosmicTime = QUEST_COSMIC_SHADER.getUniform("time");
+                questCosmicSize = QUEST_COSMIC_SHADER.getUniform("size");
+                questCosmicScrollOffset = QUEST_COSMIC_SHADER.getUniform("scrollOffset");
+                questCosmicScrollSize = QUEST_COSMIC_SHADER.getUniform("scrollSize");
+                questCosmicZoom = QUEST_COSMIC_SHADER.getUniform("zoom");
+                questCosmicUVs = QUEST_COSMIC_SHADER.getUniform("cosmicuvs");
+                QUEST_COSMIC_SHADER.apply();
             });
         } catch (Exception e) {
             e.printStackTrace();
