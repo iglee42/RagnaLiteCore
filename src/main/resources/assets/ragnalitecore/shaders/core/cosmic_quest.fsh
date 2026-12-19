@@ -25,12 +25,8 @@ void main() {
     vec2 mapPosition = (texCoord0 * size - size * 0.5 + scrollOffset) / safeZoom;
     vec2 mapUv = mapPosition / safeScrollSize;
 
-    float pulse = mod(time, 400.0) / 400.0;
-    vec3 color = vec3(
-        0.1,
-        sin(pulse * M_PI * 2.0) * 0.075 + 0.225,
-        cos(pulse * M_PI * 2.0) * 0.05 + 0.3
-    );
+    vec3 color = vec3(0.0);
+    float coverage = 0.0;
 
     for (int i = 0; i < 16; i++) {
         int mult = 16 - i;
@@ -65,16 +61,20 @@ void main() {
             vec2 uv1 = cosmicuvs[symbol][1];
             vec2 cosmicTex = mix(uv0, uv1, iconUv);
             vec4 icon = texture(Sampler0, cosmicTex);
-            float alpha = icon.r * (0.5 + 1.0 / float(mult));
+            float alpha = clamp(icon.r * (0.5 + 1.0 / float(mult)), 0.0, 1.0);
 
             vec3 iconColor = vec3(
                 mod(rand1, 29.0) / 29.0 * 0.3 + 0.4,
                 mod(rand2, 35.0) / 35.0 * 0.4 + 0.6,
                 mod(rand1, 17.0) / 17.0 * 0.3 + 0.7
             );
-            color += iconColor * alpha;
+            color = iconColor * alpha + color * (1.0 - alpha);
+            coverage = alpha + coverage * (1.0 - alpha);
         }
     }
 
-    fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+    if (coverage == 0.0) {
+        discard;
+    }
+    fragColor = vec4(color / coverage, coverage);
 }
