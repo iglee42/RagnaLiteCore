@@ -40,7 +40,6 @@ public abstract class LanderMixin extends Entity {
         float requiredThrust = requiredDeceleration + G;
         boolean counteract = (requiredThrust <= thrust && requiredThrust > 0.0F && this.speed < 0.0F);
         if (counteract && distance > 0) {
-            SoundUtils.playLanderSound(lander);
             this.speed += thrust;
             this.fallDistance *= 0.9F;
             spawnLanderParticles();
