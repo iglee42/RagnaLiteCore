@@ -12,6 +12,7 @@
     "ComponentTypeMixin",
     "CreativeCellItemMixin",
     "FalloutMixin",
+    "FluidInteractionRegistryAccessor",
     "FuelLoaderBlockEntityMixin",
     "HazmatArmorItemMixin",
     "LanderMixin",

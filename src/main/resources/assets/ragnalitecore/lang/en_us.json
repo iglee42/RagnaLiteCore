@@ -73,5 +73,7 @@
   "block.ragnalitecore.haumealium_sliding_door": "Haumealium Sliding Door",
   "block.ragnalitecore.makelyte_sliding_door": "Makelyte Sliding Door",
   "block.ragnalitecore.gonggonerite_sliding_door": "Gonggonerite Sliding Door",
-  "block.ragnalitecore.quaolite_sliding_door": "Quaolite Sliding Door"
+  "block.ragnalitecore.quaolite_sliding_door": "Quaolite Sliding Door",
+
+  "ragnalitecore.jei.cobblegen": "Custom Cobblestone Generation"
 }

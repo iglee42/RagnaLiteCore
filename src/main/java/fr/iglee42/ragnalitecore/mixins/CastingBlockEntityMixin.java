@@ -3,6 +3,8 @@ package fr.iglee42.ragnalitecore.mixins;
 import fr.iglee42.ragnalitecore.RLCTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -40,14 +42,16 @@ public abstract class CastingBlockEntityMixin extends TableBlockEntity {
     @Unique
     private void rml$useCastDurability(Level level, BlockPos pos, boolean switchSlot){
         ItemStack cast = getItem(switchSlot ? 1 : 0);
-        int insertSlot = switchSlot ? 0 : 1;
+        int insertSlot = switchSlot ? 1 : 0;
         if (cast.isEmpty()) return;
         if (!cast.is(RLCTags.Items.CASTING_DAMAGE)) return;
         if (!cast.isDamageableItem()) return;
         boolean broken = cast.hurt(1, level.getRandom(), null);
 
-        if (broken)
+        if (broken) {
             setItem(insertSlot, ItemStack.EMPTY);
+            level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+        }
     }
 
 }
